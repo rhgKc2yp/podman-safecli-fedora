@@ -86,8 +86,8 @@ dnf -y --refresh --enable-repo=updates-testing \
 # Fish from the shells:fish OBS repository for Fedora 44. The Fedora 44
 # build is intentionally used on Fedora 45, for both supported architectures.
 # Pin the OBS signing key so a changed key cannot silently be trusted.
-fish_version='4.9.3'
-fish_release='8.2'
+fish_version='4.10.0'
+fish_release='7.1'
 fish_arch=$(rpm --eval '%{_arch}')
 case "$fish_arch" in
   x86_64|aarch64) ;;

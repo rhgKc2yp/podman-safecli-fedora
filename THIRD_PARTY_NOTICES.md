@@ -12,7 +12,7 @@ The images are derived from the official Fedora stable container base:
 
 Installed third-party RPMs include (dependencies vary by Fedora release and architecture):
 
-- **All profiles:** Fedora base packages plus the shared toolchain from `scripts/install-cli-toolchain.sh` (bash; Node 26/npm 11/Corepack; Python/pip/virtualenv/pipx/uv; Rust/Cargo; Go; native-build prerequisites; essential download, archive and text-processing tools), plus the signed **fish 4.9.3** RPM from the openSUSE Build Service `shells:fish` repository.
+- **All profiles:** Fedora base packages plus the shared toolchain from `scripts/install-cli-toolchain.sh` (bash; Node 26/npm 11/Corepack; Python/pip/virtualenv/pipx/uv; Rust/Cargo; Go; native-build prerequisites; essential download, archive and text-processing tools), plus the signed **fish 4.10.0** RPM from the openSUSE Build Service `shells:fish` repository.
 - **usb:** shared packages plus `usbutils`, `libusb1`, `libusb1-devel` and dependencies.
 - **nested:** shared packages plus `bubblewrap` and dependencies.
 

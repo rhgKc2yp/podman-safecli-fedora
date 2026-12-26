@@ -101,7 +101,13 @@ class FishUpdateTests(unittest.TestCase):
             readme.write_text(updater.README.read_text())
             notices.write_text(updater.NOTICES.read_text())
 
-            fish_xml = gzip.compress(primary(updater.ARCHES))
+            current = updater.read_version(installer.read_text())
+            major = int(current[0].split(".")[0])
+            latest = (f"{major + 1}.0.0", "1.1")
+            fish_xml = gzip.compress(primary(
+                updater.ARCHES,
+                versions=dict.fromkeys(updater.ARCHES, latest),
+            ))
             checksum = hashlib.sha256(fish_xml).hexdigest()
             primary_path = f"repodata/{checksum}-primary.xml.gz"
             repomd = (
@@ -128,9 +134,9 @@ class FishUpdateTests(unittest.TestCase):
                 updater.main()
                 verify.assert_called_once_with(repomd, responses["repodata/repomd.xml.asc"], fake_key)
 
-            self.assertIn("fish_version='4.10.0'", installer.read_text())
-            self.assertIn("fish_release='1.1'", installer.read_text())
-            self.assertIn("fish **4.10.0**", readme.read_text())
+            self.assertEqual(updater.read_version(installer.read_text()), latest)
+            self.assertIn(f"fish **{latest[0]}**", readme.read_text())
+            self.assertIn(f"**fish {latest[0]}**", notices.read_text())
 
 
 if __name__ == "__main__":
