@@ -12,9 +12,11 @@ The images are derived from the official Fedora stable container base:
 
 Installed third-party RPMs include (dependencies vary by Fedora release and architecture):
 
-- **All profiles:** Fedora base packages plus the shared toolchain from `scripts/install-cli-toolchain.sh` (bash; Node 26/npm 11/Corepack; Python/pip/virtualenv/pipx/uv; Rust/Cargo; Go; native-build prerequisites; essential download, archive and text-processing tools), plus the signed **fish 4.10.0** RPM from the openSUSE Build Service `shells:fish` repository.
-- **usb:** shared packages plus `usbutils`, `libusb1`, `libusb1-devel` and dependencies.
-- **nested:** shared packages plus `bubblewrap` and dependencies.
+- **All profiles:** Fedora base packages plus the shared toolchain from [scripts/install-cli-toolchain.sh](scripts/install-cli-toolchain.sh) (bash; Node 26/npm 11/Corepack; Python/pip/virtualenv/pipx/uv; Rust/Cargo; Go; native-build prerequisites; essential download, archive and text-processing tools), plus the signed **fish 4.10.0** RPM from the openSUSE Build Service `shells:fish` repository.
+- **usb** ([Containerfile.usb](Containerfile.usb)): shared packages plus `usbutils`, `libusb1`, `libusb1-devel` and dependencies.
+- **nested** ([Containerfile.nested](Containerfile.nested)): shared packages plus `bubblewrap` and dependencies.
+
+The package installer and profile-specific Containerfiles list all directly requested RPMs. For the actual installed packages, including transitive dependencies, use the RPM inventory below or the per-architecture SBOMs from the [publishing workflow](https://github.com/rhgKc2yp/podman-safecli-fedora/actions/workflows/publish-ghcr.yml).
 
 The Containerfiles do **not** remove Fedora's installed upstream license files or notices. The OBS fish RPM retains its own upstream license. License details may change as `fedora:latest` advances to newer supported Fedora releases, so a static list of individual package license expressions would become inaccurate.
 
@@ -23,10 +25,10 @@ The Containerfiles do **not** remove Fedora's installed upstream license files o
 To list the RPM packages and their *declared license metadata*, for example:
 
 ```sh
-podman run --rm --entrypoint /bin/sh ghcr.io/owner/repo-strict:latest \
+podman run --rm --entrypoint /bin/sh ghcr.io/rhgkc2yp/podman-safecli-strict:latest \
   -c "rpm -qa --qf '%{NAME}\t%{VERSION}-%{RELEASE}\t%{LICENSE}\n' | sort"
 ```
 
-Repeat with `repo-usb` and `repo-nested`. The package `License` field is an inventory aid **not a substitute for the complete upstream license text**. Inspect installed `/usr/share/licenses` and `/usr/share/doc` paths (where provided) and the corresponding upstream package sources. When redistributing images, comply with each relevant license's notice, source-offer, and redistribution obligations, rather than assuming the root MIT license applies to all installed software.
+Repeat with `podman-safecli-usb` and `podman-safecli-nested`. The package `License` field is an inventory aid **not a substitute for the complete upstream license text**. Inspect installed `/usr/share/licenses` and `/usr/share/doc` paths (where provided) and the corresponding upstream package sources. When redistributing images, comply with each relevant license's notice, source-offer, and redistribution obligations, rather than assuming the root MIT license applies to all installed software.
 
 This project does not bundle or modify Fedora source code. If you add third-party files later, document their license and preserve any required notices.
